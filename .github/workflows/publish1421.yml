@@ -1,0 +1,45 @@
+name: Publish APK 1.4.21
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Join parts and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download apk-parts --repo "$GITHUB_REPOSITORY" --pattern '*yq1421-part-*' --dir raw
+          mkdir -p parts
+          pick() {
+            for f in raw/*yq1421-part-$1*; do
+              [ -f "$f" ] || continue
+              if [ "$(stat -c%s "$f")" = "$2" ]; then cp "$f" "parts/yq1421-part-$1"; return 0; fi
+            done
+            echo "no candidate of size $2 for part $1"; ls -l raw; return 1
+          }
+          pick 00 19000000
+          pick 01 19000000
+          pick 02 19000000
+          pick 03 18596469
+          ls -l parts
+          cat parts/yq1421-part-00 parts/yq1421-part-01 parts/yq1421-part-02 parts/yq1421-part-03 > yaqeen-1.4.21.apk
+          ls -l yaqeen-1.4.21.apk
+          echo "2c8ce19bc2a882e90b887fddd31934a39cce769ccba2e6f242cd34a147f08db6  yaqeen-1.4.21.apk" | sha256sum -c -
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          - كل ذكر ودعاء بقى في برواز زي برواز الآيات
+          - النسب من محمد ﷺ إلى عدنان، مع بيان أن هذا القدر متفق عليه وأن الحديث الصحيح يثبت اصطفاء كنانة من ولد إسماعيل وقريش من كنانة
+          - إصلاح نصوص الإشعارات: كانت تظهر بمفاتيح الترجمة بدل النص، وبقيت كلها تظهر بالعربي على كل الشاشات
+          - مع الحفاظ على إصلاحات 1.4.17: ألوان بطاقة الحديث، طلب الموقع مرة واحدة، قسم الرسول ﷺ، إزالة بلوك التذكير، والآية الافتتاحية
+
+          versionCode 35. File SHA-256 2c8ce19bc2a882e90b887fddd31934a39cce769ccba2e6f242cd34a147f08db6. Signing certificate SHA-256 42a9946617f05812e042d8a098e9d41bf309f7c54eca492483373202242b867f. Free, non-commercial.
+          NOTES
+          sed -i 's/^ *//' notes.md
+          cat notes.md
+          gh release create v1.4.21 yaqeen-1.4.21.apk --repo "$GITHUB_REPOSITORY" --target main --title "Yaqeen 1.4.21" --latest --notes-file notes.md
