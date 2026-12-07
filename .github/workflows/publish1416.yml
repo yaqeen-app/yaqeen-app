@@ -1,0 +1,25 @@
+name: Publish APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Join parts and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download apk-parts --repo "$GITHUB_REPOSITORY" --pattern '*yq1416-part-*' --dir parts
+          cd parts
+          ls -l
+          : > ../yaqeen-1.4.16.apk
+          for i in 00 01 02 03 04; do cat ./*yq1416-part-$i >> ../yaqeen-1.4.16.apk; done
+          cd ..
+          echo "994f1ea3cc002c7d84a971f4899a2cfb94abf29c8dbfec74070ddb8ae119c25c  yaqeen-1.4.16.apk" | sha256sum -c -
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.4.16 yaqeen-1.4.16.apk --repo "$GITHUB_REPOSITORY" --target main --title "Yaqeen 1.4.16" --latest --notes "versionCode 30. File SHA-256 994f1ea3cc002c7d84a971f4899a2cfb94abf29c8dbfec74070ddb8ae119c25c. Signing certificate SHA-256 f67d91a8e9ae7395096cc7cd9a8ca040a5b71fcb7f6dcbf3b22d27a538ade06e. Free, non-commercial."
