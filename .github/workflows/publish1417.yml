@@ -1,0 +1,36 @@
+name: Publish APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Join parts and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download apk-parts --repo "$GITHUB_REPOSITORY" --pattern '*yq1417-part-*' --dir parts
+          cd parts
+          ls -l
+          : > ../yaqeen-1.4.17.apk
+          for i in 00 01 02 03; do cat ./*yq1417-part-$i >> ../yaqeen-1.4.17.apk; done
+          cd ..
+          ls -l yaqeen-1.4.17.apk
+          echo "e912f6648d11ba884c76f3412fcaf087464a053aa588f31c81db43728956883b  yaqeen-1.4.17.apk" | sha256sum -c -
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          - إصلاح ألوان بطاقات الحديث: الإسناد بلون هادئ، المتن أخضر، والمصدر ذهبي
+          - طلب الموقع مرة واحدة فقط ويُحفظ، مع إمكانية إيقافه من الإعدادات
+          - استكمال قسم الرسول ﷺ: أسماؤه وصفاته ومعجزاته وأحاديثه وسنته وغزواته وصحابته
+          - إزالة بلوك تذكير اليوم من الإعدادات نهائيًا
+          - استعادة الآية الافتتاحية «ألا بذكر الله تطمئن القلوب» في شاشة البداية
+
+          versionCode 31. File SHA-256 e912f6648d11ba884c76f3412fcaf087464a053aa588f31c81db43728956883b. Signing certificate SHA-256 42a9946617f05812e042d8a098e9d41bf309f7c54eca492483373202242b867f. Free, non-commercial.
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create v1.4.17 yaqeen-1.4.17.apk --repo "$GITHUB_REPOSITORY" --target main --title "Yaqeen 1.4.17" --latest --notes-file notes.md
