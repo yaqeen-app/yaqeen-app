@@ -1,5 +1,6 @@
 /* يقين — موقع التحميل */
 @font-face{font-family:"Amiri AR";src:url(assets/fonts/amiri-ar-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Aref AR";src:url(assets/fonts/aref-ar-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Plex AR";src:url(assets/fonts/plex-ar-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Plex AR";src:url(assets/fonts/plex-ar-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Plex AR";src:url(assets/fonts/plex-ar-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
@@ -41,13 +42,13 @@ p{margin:0}
 
 
 /* calm message band */
-.calm{background-color:#072A20;background-image:radial-gradient(780px 330px at 50% 48%,rgba(200,169,81,.20),transparent 72%),radial-gradient(760px 320px at 50% 50%,rgba(6,38,29,.86),rgba(6,38,29,.35) 58%,rgba(6,38,29,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C8A951' stroke-opacity='0.13' stroke-width='1'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='7'/%3E%3Cpath d='M0 60h30M90 60h30M60 0v30M60 90v30'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#0B3E2E 0%,#072A20 52%,#04201A 100%);background-size:auto,auto,150px 150px,auto;background-position:center;padding:82px 0 78px;position:relative;overflow:hidden;text-align:center;box-shadow:inset 0 1px 0 rgba(200,169,81,.14),inset 0 -1px 0 rgba(200,169,81,.10)}
-.calm-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
-.calm-rule{width:min(340px,54vw);height:1px;background:linear-gradient(90deg,transparent,rgba(216,185,110,.9),transparent);position:relative;animation:calmIn 1.2s .1s cubic-bezier(.2,.7,.3,1) both}
-.calm-rule i{position:absolute;left:0;right:0;top:-3.5px;margin:auto;width:7px;height:7px;background:#DCBE72;transform:rotate(45deg);box-shadow:0 0 14px rgba(220,190,114,.8)}
-.calm-text{font-family:"Amiri AR","Plex AR",serif;font-weight:700;font-size:clamp(30px,4.5vw,50px);line-height:1.85;margin:0;background-image:linear-gradient(104deg,#8A6522 0%,#D5B463 14%,#FCF1CB 30%,#E6CC86 42%,#A87F2C 56%,#EEDBA6 72%,#BE9440 86%,#F5E5B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(236,214,158,.28));animation:calmIn 1.6s cubic-bezier(.2,.7,.3,1) both}
+.calm{background-color:#072A20;background-image:radial-gradient(760px 320px at 50% 48%,rgba(200,169,81,.20),transparent 72%),url("assets/ayah-pattern.png"),linear-gradient(180deg,#0B3E2E 0%,#072A20 52%,#04201A 100%);background-size:auto,368px 212px,auto;background-position:center;background-repeat:no-repeat,repeat,no-repeat;padding:86px 0 82px;position:relative;overflow:hidden;text-align:center;box-shadow:inset 0 1px 0 rgba(200,169,81,.16),inset 0 -1px 0 rgba(200,169,81,.12)}
+.calm-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.calm-rule{width:min(360px,54vw);height:1px;background:linear-gradient(90deg,transparent,rgba(224,196,124,.95),transparent);position:relative;animation:calmIn 1.2s .1s cubic-bezier(.2,.7,.3,1) both}
+.calm-rule i{position:absolute;left:0;right:0;top:-4px;margin:auto;width:8px;height:8px;background:#E2C67C;transform:rotate(45deg);box-shadow:0 0 16px rgba(226,198,124,.85)}
+.calm-text{font-family:"Amiri AR","Plex AR",serif;font-weight:700;font-size:clamp(33px,5vw,57px);line-height:1.95;margin:0;color:#F0CE74;-webkit-text-fill-color:#F0CE74;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 0 16px rgba(247,206,120,.55)) drop-shadow(0 0 46px rgba(240,190,90,.30)) drop-shadow(0 0 92px rgba(230,180,80,.14));animation:calmIn 1.6s cubic-bezier(.2,.7,.3,1) both}
 @keyframes calmIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-@media(max-width:600px){.calm{padding:52px 0 50px}.calm-text{font-size:clamp(27px,7.4vw,33px)}.calm-inner{gap:16px}.calm-rule{width:min(240px,62vw)}}
+@media(max-width:600px){.calm{padding:56px 0 54px}.calm-text{font-size:clamp(30px,8vw,36px)}.calm-inner{gap:18px}.calm-rule{width:min(250px,64vw)}}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(250,245,233,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
