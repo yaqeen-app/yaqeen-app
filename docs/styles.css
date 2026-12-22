@@ -180,7 +180,32 @@ details.q p{margin-top:10px;font-size:15px;color:#41605A}
 .mobile-bar .txt b{display:block;color:#fff;font-size:14px}
 .mobile-bar a{margin-inline-start:auto;background:var(--gold);color:#20301f;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:11px;font-size:15px;white-space:nowrap}
 
+
+/* showcase */
+.showcase{display:grid;gap:24px}
+.show{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr .95fr;gap:38px;align-items:center;box-shadow:var(--shadow)}
+.show.flip .show-shots{order:-1}
+.show-tag{display:inline-block;font-size:13px;font-weight:700;color:#8A6B1F;background:rgba(200,169,81,.14);border:1px solid rgba(200,169,81,.35);padding:5px 12px;border-radius:999px}
+.show h3{font-family:"Amiri AR","Plex AR",serif;font-weight:700;font-size:30px;color:var(--green);margin-top:12px;line-height:1.4}
+.show p{margin-top:12px;font-size:16px;color:#41605A;line-height:1.85;max-width:520px}
+.show-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.show-list li{position:relative;padding-inline-start:22px;font-size:15px;color:#3C554C;line-height:1.7}
+.show-list li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 3px rgba(200,169,81,.15)}
+.reciters{margin-top:18px;border:1px solid rgba(200,169,81,.38);background:rgba(200,169,81,.08);border-radius:16px;padding:14px 16px}
+.reciters-cap{display:block;font-size:12.5px;font-weight:700;color:#8A6B1F}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:13.5px;color:#2F4F45;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 2px 6px -4px rgba(11,64,47,.55)}
+.show-shots{display:grid;gap:16px;justify-content:center}
+.show-shots.two{grid-template-columns:1fr 1fr;gap:14px}
+.show-shots.two .frame{max-width:270px}
+.show-shots .frame{background:#0A1D17;border-radius:20px;padding:7px;max-width:330px;margin:0 auto;box-shadow:0 24px 40px -26px rgba(11,64,47,.75)}
+.show-shots .frame img{display:block;width:100%;height:auto;border-radius:14px}
+
 @media(max-width:980px){
+  .show{grid-template-columns:1fr;padding:24px;gap:22px}
+  .show.flip .show-shots{order:0}
+  .show h3{font-size:25px}
+  .show p{font-size:15.5px}
   .hero .wrap{grid-template-columns:1fr;gap:10px}
   .stage{min-height:auto;padding:26px 0 6px}
   .stage::before{width:330px;height:330px}
